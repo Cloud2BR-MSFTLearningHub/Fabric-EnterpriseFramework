@@ -39,7 +39,7 @@ Last updated: 2025-05-05
 </details>
 
 > [!NOTE]
-> Below is how to upgrade from `Free` account.
+> The following comparison and screenshots are historical, not current purchasing or migration advice. Purview data governance is transitioning as described in the notice above; security and compliance features have their own licensing and prerequisites. Consult current Microsoft documentation for your specific capability before planning a purchase.
 
 > `Purview Free`: Provides basic data governance capabilities, suitable for small-scale or initial exploration of Purview’s features. It includes basic cataloging, limited data discovery, and basic compliance tools. <br/>
 > `Purview Enterprise`: Offers comprehensive data governance, protection, and compliance features. It supports a wide range of data sources, advanced classification, full DLP, information protection, compliance management, and seamless integration with Azure services.
@@ -75,7 +75,7 @@ Last updated: 2025-05-05
 
 ## Unified Data Catalog
 
-> Use the Microsoft Purview Unified Catalog to automatically register and view metadata for Fabric items. This helps users discover datasets, semantic models, and reports with full lineage and context. Ensure metadata scanning is enabled across all Fabric workspaces.
+> The following Unified Catalog workflow describes a legacy governance experience. For current discovery and governance, start with the [OneLake catalog](https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview) and evaluate the transition guidance above. Lineage, scanning, and protection coverage vary by item and configuration.
 
 > [!IMPORTANT]
 >
@@ -119,7 +119,7 @@ Last updated: 2025-05-05
 
 ### View and Explore the Unified Catalog
 
-- Once scanning is active, go to the `Data Map` section within the [Purview hub](
+- For the current catalog experience, use the [OneLake catalog](https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview). The remaining screenshots illustrate the earlier interface.
 - Here, you can:
   - Search for datasets, models, and reports.
   - View **metadata** such as schema, owner, last modified date.
@@ -139,7 +139,7 @@ Last updated: 2025-05-05
 
 ## Sensitivity Labeling 
 
-> Apply sensitivity labels to all Fabric items (e.g., Lakehouses, semantic models, reports) using `Microsoft Purview Information Protection`. Labels persist across exports and help enforce data protection policies. Regularly audit label usage and ensure labels align with your data classification framework. Click [Learn about sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels).
+> Apply sensitivity labels to supported Fabric items using `Microsoft Purview Information Protection`. Label inheritance and protection on export depend on the item, export format, and configuration. Regularly audit label usage and consult [sensitivity labels in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/apply-sensitivity-labels).
 
 ## Data Loss Prevention (DLP)
 

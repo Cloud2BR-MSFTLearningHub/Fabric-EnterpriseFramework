@@ -19,8 +19,7 @@ Last updated: 2025-05-08
 </details>
 
 > [!NOTE]
-> As now, access to Copy Jobs is controlled `entirely through workspace roles (Admin, Member, Contributor, Viewer).`
-> `There is no support for assigning permissions to individual Copy Jobs` or managing them through SQL-like GRANT, REVOKE, or DENY statements.
+> Workspace roles and item permissions are different access paths. Check the [Fabric sharing model](https://learn.microsoft.com/en-us/fabric/fundamentals/share-items) and current item-specific permissions before granting access; SQL `GRANT` statements aren't a substitute for Fabric item permissions.
 
 <div align="center">
   <img width="700" alt="image" src="https://github.com/user-attachments/assets/6f7d1d11-733a-492f-b63e-0da371908e35" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -28,14 +27,14 @@ Last updated: 2025-05-08
 
 > [!IMPORTANT]
 > `Workspace roles in Microsoft Fabric (Admin, Member, Contributor, Viewer) grant access to all items within the workspace, not just Copy Jobs.` This includes Dashboards,
-> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. There is currently no way to assign permissions to Copy Jobs individually, access is inherited from the user's role in the workspace.
+> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. Item permissions and source and destination connection permissions must also be considered.
 
 | **Workspace Role** | **Access to Copy Jobs**                                                                 |
 |--------------------|------------------------------------------------------------------------------------------|
 | **Admin**          | Full control: create, edit, delete, monitor, and manage permissions for Copy Jobs.       |
 | **Member**         | Can create, edit, and run Copy Jobs; can also share them with others.                    |
-| **Contributor**    | Can create and run Copy Jobs, but cannot manage permissions or share them.               |
-| **Viewer**         | Can view Copy Jobs and their status but cannot create, edit, or run them.                |
+| **Contributor**    | Can create and modify workspace items; sharing can also be possible with explicit Reshare permission. |
+| **Viewer**         | Can view workspace content; additional item permissions can change available actions. |
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/93ccd9f1-a650-4663-a631-3b2b20434cae" />
 

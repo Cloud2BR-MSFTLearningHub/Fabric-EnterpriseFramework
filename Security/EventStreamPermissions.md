@@ -19,8 +19,7 @@ Last updated: 2025-05-08
 </details>
 
 > [!NOTE]
-> As now, access to Event Stream is controlled `entirely through workspace roles (Admin, Member, Contributor, Viewer).`
-> `There is no support for assigning permissions to individual Event Stream` or managing them through SQL-like GRANT, REVOKE, or DENY statements.
+> Workspace roles and item permissions are different access paths. Check the [Fabric sharing model](https://learn.microsoft.com/en-us/fabric/fundamentals/share-items) and current eventstream permissions before granting access; SQL `GRANT` statements aren't a substitute for Fabric item permissions.
 
 <div align="center">
   <img width="700" alt="image" src="https://github.com/user-attachments/assets/66b7a6ec-12fb-4f22-af45-fd481caa3f30" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -32,14 +31,14 @@ Last updated: 2025-05-08
 
 > [!IMPORTANT]
 > `Workspace roles in Microsoft Fabric (Admin, Member, Contributor, Viewer) grant access to all items within the workspace, not just Event Stream.` This includes Dashboards,
-> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. There is currently no way to assign permissions to Event Stream individually, access is inherited from the user's role in the workspace.
+> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. Item and connection permissions must also be considered.
 
 | **Workspace Role** | **Access to Event Stream**                                                                 |
 |--------------------|------------------------------------------------------------------------------------------|
 | **Admin**          | Full control: create, edit, delete, monitor, and manage permissions for Event Stream.       |
 | **Member**         | Can create, edit, and run Event Stream; can also share them with others.                    |
-| **Contributor**    | Can create and run Event Stream, but cannot manage permissions or share them.               |
-| **Viewer**         | Can view Event Stream and their status but cannot create, edit, or run them.                |
+| **Contributor**    | Can create and modify workspace items; sharing can also be possible with explicit Reshare permission. |
+| **Viewer**         | Can view workspace content; additional item permissions can change available actions. |
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/93ccd9f1-a650-4663-a631-3b2b20434cae" />
 

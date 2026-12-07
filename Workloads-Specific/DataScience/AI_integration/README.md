@@ -1,5 +1,8 @@
 # Demonstration: How to integrate AI in Microsoft Fabric
 
+> [!WARNING]
+> This historical example has not been validated against current Fabric runtimes, package versions, or Azure OpenAI deployments. The cluster screenshots and code below may not match the Fabric notebook experience. Consult [Fabric environments](https://learn.microsoft.com/en-us/fabric/data-engineering/create-and-use-environment) and your model's current SDK documentation before running it. Use managed identity or a secure secret store where supported; never put real credentials in notebooks, source control, or screenshots. Review data-handling policy and service costs before sending data to a model.
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/) [Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
@@ -132,7 +135,7 @@ Tools in practice:
           - langchain==0.3.4
           - langchain_community==0.3.4
           - openai==1.53.0
-          - langchain.openai==0.2.4
+          - langchain-openai==0.2.4
     ```
 
 ### Configure Azure OpenAI Service

@@ -19,8 +19,7 @@ Last updated: 2025-05-08
 </details>
 
 > [!NOTE]
-> `There is currently no support for assigning permissions to individual Healthcare Data Solutions`, nor can access be managed using SQL-like `GRANT`, `REVOKE`, or `DENY` statements.  
-> For healthcare organizations handling regulated data (e.g., PHI or clinical records), it's essential to structure workspaces carefully and apply role-based access control (RBAC) at the workspace level to maintain compliance and data governance.
+> For healthcare organizations handling regulated data, structure workspaces carefully and review workspace roles, item permissions, and source-specific controls. SQL permissions and Fabric item permissions apply at different layers. Follow the [security and compliance guidance](https://learn.microsoft.com/en-us/industry/healthcare/healthcare-data-solutions/compliance); using a product alone does not ensure compliance.
 
 <div align="center">
   <img width="700" alt="image" src="https://github.com/user-attachments/assets/6f3a21b9-a38e-438d-821b-9e4fe73bf3b7" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
@@ -32,14 +31,14 @@ Last updated: 2025-05-08
 
 > [!IMPORTANT]
 > `Workspace roles in Microsoft Fabric (Admin, Member, Contributor, Viewer) grant access to all items within the workspace, not just Healthcare Data Solutions.` This includes Dashboards,
-> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. There is currently no way to assign permissions to Healthcare Data Solutions individually, access is inherited from the user's role in the workspace.
+> Semantic Models, Data Warehouses, Notebooks, Pipelines, and more. Review the permissions of each deployed item and its underlying data.
 
 | **Workspace Role** | **Access to Healthcare Data Solutions**                                                                 |
 |--------------------|------------------------------------------------------------------------------------------|
 | **Admin**          | Full control: create, edit, delete, monitor, and manage permissions for Healthcare Data Solutions.       |
 | **Member**         | Can create, edit, and run Healthcare Data Solutions; can also share them with others.                    |
-| **Contributor**    | Can create and run Healthcare Data Solutions, but cannot manage permissions or share them.               |
-| **Viewer**         | Can view Healthcare Data Solutions and their status but cannot create, edit, or run them.                |
+| **Contributor**    | Can create and modify workspace items; sharing can also be possible with explicit Reshare permission. |
+| **Viewer**         | Can view workspace content; additional item permissions can change available actions. |
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/93ccd9f1-a650-4663-a631-3b2b20434cae" />
 
