@@ -39,10 +39,10 @@ Last updated: 2025-05-02
 > Generate and download billing reports for specific resources.
 
 > [!NOTE]
-> The total cost of the reservation is spread over the term of the reservation. This means that instead of paying the full amount upfront, the cost is amortized over the reservation period, making it easier to manage and predict expenses. <br/>
+> In an amortized-cost view, the reservation purchase cost is allocated over its term. Amortization is a reporting treatment, not a payment schedule; available payment options depend on the reservation and agreement. <br/>
 
 > `For example`:
-> By committing to the F64 reservation of Microsoft Fabric, you receive a significant discount compared to the pay-as-you-go rate. The pay-as-you-go rate might be $11.52 per hour, but with the reservation, you pay $6.853 per hour, saving ~41%
+> Compare the current reservation and pay-as-you-go prices for your region, agreement, term, and expected utilization in the [Fabric pricing page](https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/). Savings are not guaranteed and unused reservation capacity affects the effective cost.
 
 - **Navigate to Subscription**:
   - `Sign in` to the Azure portal.

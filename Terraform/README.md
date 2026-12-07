@@ -12,6 +12,9 @@ Last updated: 2025-04-21
 > `Please note, it is important to follow infrastructure as code (IaC) practices to source control the infrastructure, not just the application objects.`
 > Here, you can find [additional Terraform templates for different Azure resources across different areas](https://github.com/MicrosoftCloudEssentials-LearningHub/AzureTerraformTemplates-v0.0.0). Feel free to explore and take a look!
 
+> [!WARNING]
+> This is an illustrative, unvalidated workshop configuration, not a production-ready deployment. The remote state storage account and container must already exist before `terraform init`; creating them in the same configuration does not bootstrap the backend. Protect state and credentials, restrict network access, and review the plan before applying. The declared `admin_principal_id` is not used by the current capacity resource; review the administration members and identity lookups in `src/main.tf` for your authentication method rather than assuming this variable grants access.
+
 > [!TIP]
 > About Infrastructure via Terraform, Terraform is an infrastructure as code (IaC) tool that allows you to define and provision your infrastructure using a high-level configuration language. This approach enables source control of the infrastructure itself, allowing you to manage not only the solution code but also the connections and configurations. By using Terraform, you can ensure a consistent and reproducible environment for your deployments, automate infrastructure provisioning, and maintain version control over your infrastructure changes. `Also, Microsoft provides other IaC tools such as Bicep and ARM templates. Bicep is a domain-specific language that uses declarative syntax to deploy Azure resources, offering a concise and easy-to-read alternative to JSON-based ARM templates. ARM templates are JSON files that define the infrastructure and configuration for your Azure solution. These tools provide flexibility and options to suit different preferences and requirements for managing Azure resources.`
 
@@ -99,7 +102,7 @@ graph TD;
 ```
 
 > [!IMPORTANT]
-> Please modify `terraform.tfvars` with your information, then run the following flow. If you need more visual guidance, please check the video that illustrates the provisioning steps. Be aware that the template uses an F64 Fabric capacity as SKU. Once deployed and activated, you can pause your capacity after you finish or delete the whole resource group after the workshop is completed.
+> Configure the existing backend and supply your own variable values securely before following this flow. The capacity SKU is supplied by `fabric_capacity_sku`; check the configured value and current pricing. Pausing capacity can reduce compute charges, but other resources and storage may continue to incur charges. Destroying resources is destructive: review the plan and scope before cleanup.
 
 <https://github.com/user-attachments/assets/668be278-fae7-466e-8452-860f27771073>
 

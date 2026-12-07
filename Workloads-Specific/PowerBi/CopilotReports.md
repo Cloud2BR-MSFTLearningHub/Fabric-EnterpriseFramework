@@ -10,8 +10,8 @@ Last updated: 2025-07-22
 
 > Prerequisites:
 >
-> - **Admin Account**: Ensure you have admin privileges in Microsoft Fabric.
-> - **Licenses**: You need a paid Fabric capacity (F64 or higher) or Power BI Premium capacity (P1 or higher).
+> - **Administration**: A Fabric administrator manages the tenant settings; report users need the appropriate workspace and data permissions, not necessarily administrator privileges.
+> - **Capacity**: Current Power BI Copilot guidance supports a paid Fabric capacity of F2 or higher or eligible Power BI Premium capacity (P1 or higher). A [Fabric Copilot capacity](https://learn.microsoft.com/en-us/fabric/enterprise/fabric-copilot-capacity) can also centralize usage for supported workspace license modes. Verify [current prerequisites](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction) for the specific experience.
 
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
@@ -44,13 +44,13 @@ Last updated: 2025-07-22
 
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/3f40cc40-198b-4965-ac8d-3ff7c0ad7e70">
 
-5. **Geographic Boundaries**: If Azure OpenAI isn't available in your region, enable the setting to allow data to be processed outside your geographic region.
+5. **Geographic Boundaries**: Review the current regional requirements and organizational data-residency policy. Enable cross-geo processing only if required and approved.
 
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/e674a669-b041-4ee8-a60b-d0172d98ae04">
 
 ## How to Configure Workspaces
 
-1. **Workspace Settings**: Ensure that your reports are located in a workspace with either Premium Power BI (P1 and above) or paid Fabric (F64 and above) capacity.
+1. **Workspace Settings**: Check the capacity and workspace requirements for the specific Copilot experience, including whether the user is assigned a Fabric Copilot capacity.
 
     <img width="300" alt="image" src="https://github.com/user-attachments/assets/10399d45-a5e9-426f-818c-09cbded9b3b5">
 

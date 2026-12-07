@@ -9,7 +9,7 @@ Last updated: 2025-04-21
 -----------------------------------------
 
 > **Microsoft Fabric** is an all-in-one data analytics solution that integrates various Azure data workloads with Power BI, enabling comprehensive data management, analysis, and visualization within a single environment. Fabric consolidates data movement, data science, real-time analytics, and business intelligence, making it easier to derive meaningful insights from your data.
-> **Fabric F64** is a specific capacity SKU within Microsoft Fabric that provides enhanced features and capabilities for data analytics. `It allows users to view Power BI content without a per-user license, provided they are assigned the appropriate roles and added to the capacity`.
+> **Fabric F64** is a capacity SKU that can allow users with a free Fabric license and appropriate permissions to consume supported Power BI content. Authoring and other capabilities can require paid per-user licenses. See [Fabric licensing](https://learn.microsoft.com/en-us/fabric/enterprise/licenses).
 
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
@@ -56,8 +56,8 @@ Last updated: 2025-04-21
 |------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **View All Content**   | - Users can view dashboards, reports, workbooks, and other content within the workspace. <br> - This includes content created by other users, enabling collaboration and shared insights.                        |
 | **Interact with Content** | - Users can interact with the content, such as filtering and highlighting data. <br> - They can drill down into reports and dashboards to explore data in more detail. <br> - However, they cannot modify the content, ensuring that the integrity of the reports and dashboards is maintained. |
-| **Read Data**          | - Users can read data from various sources within the workspace. <br> - This includes accessing data from SQL analytics endpoints and Lakehouse data. <br> - They can use this data to gain insights and make data-driven decisions without altering the underlying data sources. |
-| **View Notebooks and Lakehouses** | - Users can view notebooks, lakehouses, and everything within those lakehouses. <br> - This includes accessing and reading data stored in lakehouses, enabling comprehensive data analysis and insights. |
+| **Read Data**          | Data access depends on the item, access path, and permissions. Lakehouse Viewers can read tables through the SQL analytics endpoint when the required SQL access policy is granted. |
+| **View Notebooks and Lakehouses** | Workspace visibility does not automatically grant unrestricted access to every underlying lakehouse file or table. Check item and OneLake permissions. |
 | **View Other Objects and Artifacts** | - Users can view additional objects and artifacts such as data pipelines, Spark job definitions, ML models, experiments, and eventstreams. <br> - This ensures users have a comprehensive view of all relevant data and processes within the workspace. |
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/5b84e72c-f353-480d-b1f1-074d0be30b8e" />
@@ -70,7 +70,7 @@ Last updated: 2025-04-21
 |----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Admin**      | - Full control over the workspace, including managing permissions and settings. <br> - Can create, edit, and delete content within the workspace.     |
 | **Member**     | - Can view and edit content within the workspace. <br> - Can create new reports, dashboards, and datasets.                                            |
-| **Contributor**| - Similar to Member, but cannot delete content created by others. <br> - Can contribute to existing reports and dashboards.                           |
+| **Contributor**| - Can view and modify workspace content, including deleting items; cannot manage workspace access like an Admin. |
 
 <img width="948" alt="image" src="https://github.com/user-attachments/assets/5a2f06f3-425c-48f4-ad40-f7674b25dcf0" />
 
@@ -81,7 +81,7 @@ Last updated: 2025-04-21
 Capabilities:
 
 - Data Representation: Organizes data into a star schema with facts and dimensions.
-- Business Logic: Inherits business logic from parent lakehouses or warehouses.
+- Business Logic: Defines measures, relationships, and other model logic; source data may also contain business logic.
 - Visualization: Supports creating Power BI reports and dashboards for visual analysis.
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/d78fcd11-779f-48f6-8539-85c751be2a5a" />

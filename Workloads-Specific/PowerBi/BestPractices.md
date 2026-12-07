@@ -87,14 +87,14 @@ From [Understand star schema and the importance for Power BI](https://learn.micr
 
 ## Incremental Data Refresh
 
-> Optimize your data refresh process by updating only the data that has changed.
+> Optimize refresh by reprocessing the partitions in the configured refresh range.
 
 | **Best Practice**                      | **Description** |       **Example**      |
 |----------------------------------------|--------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| **Enable Incremental Refresh**         | Set up incremental refresh policies to refresh only new or modified data, reducing load time and resource usage.                        | Use the [Data refresh in Power BI](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data) guidelines to configure incremental refresh for large datasets.                   |
+| **Enable Incremental Refresh**         | Refresh recent partitions rather than the whole table; changes outside the refresh window and deletions require planning. | Use the [incremental refresh guidance](https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview) to configure policies for suitable models. |
 | **Data Partitioning**                  | Partition your data by logical segments (e.g., date ranges) to target refresh operations more efficiently.                                   | Partition sales or transaction data by month or quarter so that only the most recent partitions are refreshed during scheduled updates. |
 
-> Click to read [Incremental Refresh for Reporting - Overview](./Workloads-Specific/PowerBi/IncrementalRefresh.md)
+> Click to read [Incremental Refresh for Reporting - Overview](./IncrementalRefresh.md)
 
 ### Optimized Refresh Schedules
 
@@ -121,7 +121,7 @@ From [Understand star schema and the importance for Power BI](https://learn.micr
 
 | **Best Practice**                     | **Description**| **Example**|
 |---------------------------------------|--------------------------------------------------------------------|----------------|
-| **Define RLS in Power BI Desktop**     | Use Power BI Desktop to create roles and restrict data at the row level. | Implement RLS by defining roles such as `SalesManager` and applying DAX filters (e.g., `[Region] = USERPRINCIPALNAME()`) as described in [Row-level security (RLS) guidance in Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance).  |
+| **Define RLS in Power BI Desktop**     | Use Power BI Desktop to create roles and restrict data at the row level. | Implement roles using a user-to-region mapping and `USERPRINCIPALNAME()` as appropriate; see [RLS guidance](https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance). |
 | **Test RLS Thoroughly**                | Validate security settings using the “View as Role” feature before publishing your reports. | Verify RLS filters by simulating different user roles to ensure users can only view allowed data. |
 | **Optimize RLS Implementation**        | Apply RLS filters preferably on dimension tables so that filtering propagates efficiently through relationships. | Structure RLS so that filters on the Customer or Region tables automatically restrict the related fact table data. |
 

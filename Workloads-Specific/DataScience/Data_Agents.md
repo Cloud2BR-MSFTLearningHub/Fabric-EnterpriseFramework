@@ -1,4 +1,4 @@
-# Demonstration: Data Agents in Microsoft Fabric (Preview)
+# Demonstration: Data Agents in Microsoft Fabric
 
 Costa Rica
 
@@ -11,10 +11,9 @@ Last updated: 2025-05-02
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
 
-- [Fabric data agent concepts (preview)](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)
-- [How to create a Fabric data agent (preview)](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent)
-- [Fabric data agent example with the AdventureWorks dataset (preview)](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-scenario): `This example sets up a Fabric data agent to enable conversational AI over enterprise data`. It connects to a lakehouse with the AdventureWorks dataset and allows users to ask natural language questions. The agent interprets queries, accesses data from sources like warehouses, semantic models, and KQL databases, and returns insights. It simplifies data interaction without requiring code or SQL.
-- [Create a Fabric data agent (preview)](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent)
+- [Fabric data agent concepts](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent)
+- [How to create a Fabric data agent](https://learn.microsoft.com/en-us/fabric/data-science/how-to-create-data-agent)
+- [Fabric data agent example with the AdventureWorks dataset](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-scenario)
 
 </details>
 
@@ -27,8 +26,8 @@ Last updated: 2025-05-02
 
 </details>
 
-> AI skills in Microsoft Fabric enable users to `create conversational AI experiences that answer questions about data stored
-> in lakehouses, warehouses, Power BI semantic models, and KQL databases`. These skills make data insights accessible and
+> Fabric data agents enable users to `create conversational AI experiences that answer questions about data stored
+> in lakehouses, warehouses, Power BI semantic models, and KQL databases`. These agents make data insights accessible and
 > actionable, allowing users to `interact with data naturally and receive relevant answers without needing technical expertise`.
 > You can create custom Q&A systems using generative AI, guiding the AI with instructions and examples to ensure it understands your organization's context and data.
 
@@ -36,7 +35,9 @@ Key Features:
 
 - Customizable Q&A Systems: Tailor the AI to answer specific questions relevant to your organization.
 - Generative AI: Leverage advanced AI to interact with your data, enhancing data-driven decision-making.
-- Ease of Use: Once set up, users can simply ask questions and get accurate answers without needing deep technical knowledge.
+- Ease of Use: Once set up, users can ask questions without needing deep technical knowledge. Validate generated queries and answers against trusted results.
+
+Fabric data agent creation is generally available; availability of specific integrations and capabilities can differ. The screenshots illustrate an earlier interface.
 
 ## Setup required
 
@@ -45,7 +46,7 @@ Key Features:
  
     <https://github.com/user-attachments/assets/f0df6fb9-e139-4c97-9b68-a6ea05eb6584>
 
-3. **F2 Fabric capacity or higher**: Ensure you have the appropriate Fabric capacity.
+3. **Paid capacity**: Use a paid F2 or higher Fabric capacity, or an eligible P1 or higher Power BI Premium capacity with Fabric enabled. Check the linked prerequisites for tenant and region settings.
 4. **Workspace configured with Fabric Capacity**:
 
     <img width="200" height="300" alt="image" src="https://github.com/user-attachments/assets/7fbfb16d-a32a-4540-bd03-e6b3c0412a5b">

@@ -18,7 +18,7 @@ Last updated: 2025-04-21
 - [Install the Microsoft Fabric capacity metrics app](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app-install?tabs=1st)
 - [What is the Microsoft Fabric Capacity Metrics app?](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app)
 - [Understand the metrics app compute page](https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app-compute-page)
-- [What is the admin monitoring workspace? (Preview)](https://learn.microsoft.com/en-us/fabric/admin/monitoring-workspace)
+- [What is the admin monitoring workspace?](https://learn.microsoft.com/en-us/fabric/admin/monitoring-workspace)
 - [Feature usage and adoption report (preview)](https://learn.microsoft.com/en-us/fabric/admin/feature-usage-adoption)
 - [Use the Monitor hub](https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub)
 - [Monitoring Hub github repo ref](https://github.com/MicrosoftDocs/fabric-docs/blob/main/docs/admin/monitoring-hub.md)
@@ -132,7 +132,7 @@ Last updated: 2025-04-21
 
 > `Admin monitoring workspace` in Microsoft Fabric is a powerful tool for administrators to track and analyze usage metrics across their organization. This workspace provides detailed insights into how different features and services are being utilized, helping admins make informed decisions to optimize performance and resource allocation.
 
-Key Components:
+The [Govern report in OneLake catalog](https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-govern#govern-report) is the primary tenant-wide governance experience and consolidates earlier administration and security reports. The following illustrates the earlier interface:
 
 | **Item**                          | **Description**                                                                 |
 |-----------------------------------|---------------------------------------------------------------------------------|
@@ -154,18 +154,17 @@ Benefits of Using Admin Monitoring Workspace:
 >
 > - **Permissions**: `Only users with direct admin roles can set up the Admin Monitoring workspace`. If the admin role `is assigned through a group, data refreshes may fail`. <br/>
 > - **Read-Only Workspace**: The `Admin Monitoring workspace is read-only`. Users, including admins, cannot edit or view properties of items such as semantic models and reports within the workspace. `Admins can share reports and semantic models within the workspace with other users by assigning them a workspace viewer role or providing direct access links.`
-> - **Reinitializing the Workspace**: If needed, `you can reinitialize the workspace by executing an API call to delete the semantic model and then reinstalling the workspace`.
+> - **Reinitializing the Workspace**: If necessary, follow Microsoft's [reinitialization procedure](https://learn.microsoft.com/en-us/fabric/admin/monitoring-workspace#reinitializing-the-workspace). Access to the workspace or underlying content cannot otherwise be removed; reinitialization resets access.
 
 1. **Log into Microsoft Fabric**: Sign in to the [Microsoft Fabric service](https://app.fabric.microsoft.com/) with your admin credentials.
-2. **Access the Admin Portal**:
-   - Click on the **Settings** gear icon in the top right corner.
-   - Select **Admin Portal** from the dropdown menu.
+2. **Access the Admin Monitoring workspace**:
+   - In the navigation menu, select **Workspaces**, then **Admin monitoring**.
+   - The screenshots below show an older interface.
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/642655d2-54c6-40ff-8060-7ed533e6ad57">
 
 3. **Navigate to the Admin Monitoring Workspace**:
-   - In the Admin Portal, you will see a message about the new monitoring and metrics experience under `Usage Metrics`:
-   - Click on the **Open admin monitoring workspace** link provided in the message.
+   - In the current interface, select **Workspaces**, then **Admin monitoring**. The following screenshots show the earlier admin portal experience.
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/573e6ccc-ac22-4ed4-9520-5f132400b9c8">
 
@@ -175,7 +174,7 @@ Benefits of Using Admin Monitoring Workspace:
 
 5. **Configure Data Refresh**:
    - The semantic models in the workspace are automatically refreshed once per day.
-   - Ensure that the admin who first accessed the workspace remains an admin to maintain the scheduled refresh process.
+   - Review the documented administrator and PIM requirements for scheduled refresh. If the original administrator loses the role, another administrator can sign in to assign credentials.
 
 6. **Reassign Workspace (Optional)**:
    - To take advantage of capacity benefits such as unlimited content sharing, you can reassign the workspace to a different license mode:
@@ -217,7 +216,7 @@ Benefits of Using Admin Monitoring Workspace:
 
 ## Monitor Hub
 
-> Centralized tool that allows `users to view and track the status of activities across all workspaces for which they have permissions`. This hub provides a comprehensive overview of various `activities, such as dataset refreshes, Spark job runs, dataflows, datamarts, lakehouses, notebooks, semantic models, report views, etc`.
+> The [Monitor hub](https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub) is in preview and provides pages for job runs, alerts, applications, capacity and agents. Users see only items they have permission to view; coverage depends on the activity type.
 
 | **Feature**             | **Description**                                                                 |
 |-------------------------|---------------------------------------------------------------------------------|
@@ -261,11 +260,11 @@ Benefits of Using Admin Monitoring Workspace:
 
 ### Extending Activity History
 
-> To extend your activity tracking beyond 30 day, you can use `Microsoft Purview`: <br/>
+> To investigate supported audited activities beyond the Monitor hub's history, consider `Microsoft Purview Audit`: audit records are not a complete replacement for Monitor hub job history. Check supported operations, licensing, retention policies and available APIs. <br/>
 >
 > - Provides extended audit log retention up to 1 year with appropriate licensing. <br>
 > - Use the Purview portal to view and export detailed activity logs. <br>
-> - Utilize the Purview REST API to access scan history beyond 30 days.
+> - Use supported audit search and export tools; retention and available events depend on the audit configuration and license.
 
 Steps to  Access Microsoft Purview via Audit Logs:
 

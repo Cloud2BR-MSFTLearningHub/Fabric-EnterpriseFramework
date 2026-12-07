@@ -9,7 +9,7 @@ Last updated: 2025-05-02
 ----------
 
 > [!NOTE]
-> When you create a `semantic model in Microsoft Fabric`, it supports `incremental refresh` configurations defined in `Power BI Desktop as well as Fabric’s` own refresh orchestration tools. This allows you to set up policies such as retaining historical data while refreshing only recent periods, and once the model is published to Fabric, those settings are preserved and enforced. However, it is important to note that if you are working with a `Power BI semantic model`, the `incremental refresh must be configured in Power BI Desktop before publishing to Fabric`. Once published, you cannot define or modify the incremental refresh policy directly in the Fabric service. `This distinction ensures that refresh behavior is consistent and optimized, but it also means planning and configuration must be done in advance when using Power BI semantic models.`
+> Configure the standard incremental refresh policy in Power BI Desktop before publishing. The service creates and refreshes partitions according to the policy. Advanced management through XMLA is also available for supported capacities and tools; see [incremental refresh with XMLA](https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-xmla).
 
 <details>
 <summary><b>List of References</b> (Click to expand)</summary>
@@ -38,12 +38,12 @@ Last updated: 2025-05-02
 
 ## Overview
 
-> Allows Power BI to refresh only the data that has changed or is new since the last refresh, rather than refreshing the entire dataset. Particularly useful for large datasets, reducing processing and transfer times.
+> Refreshes partitions in a configured recent date range rather than the entire table. This is not a row-by-row upsert or automatic detection of every changed historical row. The initial refresh loads the configured history; later changes outside the refresh window and hard deletes need a suitable strategy.
 
 | **Aspect**                      | **Details**                                                                                                                                                                                                 |
 |---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Configuration**               | - Configured using Power Query date/time parameters with the reserved names `RangeStart` and `RangeEnd`. <br> - These parameters define the range of data to be refreshed, allowing Power BI to refresh only the relevant partitions. |
-| **Benefits**                    | - **Efficiency**: Only the most recent data that has changed needs to be refreshed, reducing the overall load on the system. <br> - **Performance**: Refreshes are faster and more reliable, minimizing long-running connections to volatile data sources. <br> - **Scalability**: Large semantic models with potentially billions of rows can grow without the need to fully refresh the entire model with each refresh operation. |
+| **Benefits**                    | - **Efficiency**: Refreshing selected recent partitions can reduce processing and transfer. <br> - **Scalability**: Historical partitions can remain loaded without reprocessing at every refresh. Results depend on source support and query folding. |
 | **Limitations/Considerations**  | - **Initial Setup Complexity**: Setting up incremental refresh requires careful configuration of date/time parameters and understanding of data partitioning. <br> - **Data Source Support**: Not all data sources support incremental refresh; ensure your data source is compatible. <br> - **Storage Costs**: Incremental refresh can lead to increased storage costs due to the retention of historical data partitions. <br> - **Data Model Changes**: Significant changes to the data model may require a full refresh, negating the benefits of incremental refresh. |
 
 > Configuring Incremental Refresh in Power BI
@@ -78,7 +78,7 @@ Last updated: 2025-05-02
 
 ## How the VertiPaq Engine Works
 
-> The Vertipaq engine in Power BI handles compression and storage of data in memory. It translates SQL requests to pull in data from various sources and maps it to the semantic model.
+> VertiPaq stores and compresses imported model data in a columnar format. Power Query and the source connector handle data retrieval; incremental refresh manages date-based partitions.
 
 1. **Data Transformation and Loading**:
    - The VertiPaq engine transforms and loads data from various sources into the Power BI model. This process includes handling data type conversions, such as date-time transformations, which can sometimes be a source of issues if not managed correctly.
@@ -86,27 +86,24 @@ Last updated: 2025-05-02
 2. **Mapping to the Semantic Model**:
    - Once the data is loaded, the VertiPaq engine maps it to the semantic model. This involves creating relationships between tables and defining how data should be aggregated and displayed.
    - The semantic model helps Power BI understand the structure and relationships within the data, enabling efficient querying and reporting.
-3. **Unique Key Identification**:
-   - To manage updates and ensure data consistency, the VertiPaq engine uses unique keys. These keys are typically based on the primary keys defined in the source data.
-   - Instead of concatenating multiple columns, the engine relies on these primary keys and metadata tags to uniquely identify each row. This approach helps in determining which records to replace and which to skip during data refreshes.
-   - Key Identification in Power BI: The VertiPaq engine in Power BI uses unique keys to identify which records to replace and which to skip during incremental refresh. These keys can be created by concatenating multiple columns that together uniquely identify each record. Here are some steps to help you determine which columns to use and how to create the key:
-      1. **Date/Time Column**: Ensure that the date/time column used for incremental refresh is correctly transformed and consistent. Any discrepancies in the decimal point position can cause errors. Verify that the transformation, like from UTC to UTC-4 is accurate.
-      2. **Unique Key Creation**: To create a unique key, you can concatenate multiple columns that together uniquely identify each record. For example, you might use a combination of the date/time column, a caller ID, and a call ID to create a unique key for each record.
-      3. **Metadata Tags**: Check if there are metadata tags that uniquely identify each row in the semantic model. These tags can be used by the VertiPaq engine to map records accurately.
+3. **Partition refresh**:
+   - Refresh operates on date-filtered partitions, not by comparing unique keys and skipping individual rows.
+   - Configure `RangeStart` and `RangeEnd` with nonoverlapping boundaries and validate query folding and time-zone handling.
+   - Optional detect-data-changes evaluates a separate date/time column at partition granularity; understand its limitations for deletes and historical changes.
 
 > How VertiPaq Translates SQL Requests
 
 | **Aspect**                     | **Details**                                                                                                                                                                                                 |
 |-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **SQL Request Translation**   | - VertiPaq uses a pseudo-SQL language called **xmSQL** to translate SQL requests. This language is similar to SQL but optimized for the internal workings of VertiPaq. <br/> - When a query is executed, VertiPaq translates it into xmSQL, which includes implicit `GROUP BY` clauses and optimized aggregation functions. |
+| **Query execution**   | - The engine can use internal xmSQL requests when evaluating model queries. xmSQL is not a source SQL query or a language for application authors. |
 | **Mapping to the Semantic Model** | - VertiPaq maps the data to the semantic model by creating a highly compressed, columnar storage format. This involves encoding and compressing the data to optimize memory usage and query performance. <br/> - The engine uses metadata to understand the structure and relationships within the data, ensuring that queries are executed efficiently. |
 
 > Handling Records: Replacement and Skipping
 
 | **Aspect**                     | **Details**                                                                                                                                                                                                 |
 |-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Metadata Variables**        | - VertiPaq uses metadata to tag each row and manage data updates. This metadata includes information about the columns and their relationships, which helps in identifying which records to replace or skip during data refreshes. <br/> - The metadata is crucial for maintaining the integrity and performance of the semantic model. |
-| **Unique Keys**               | - Instead of concatenating all columns to create a unique key, VertiPaq relies on the existing relationships and keys defined in the data model. These keys are used to ensure data consistency and to manage updates efficiently. <br/> - The engine uses these keys to match incoming data with existing records, determining which records need to be updated or skipped. |
+| **Partitions** | The service refreshes the applicable partitions under the policy; rows in refreshed partitions are reloaded. |
+| **Unique keys** | Keys may be useful for model relationships and source data quality, but are not required for row-by-row incremental refresh matching. |
 
 > Troubleshooting Tips
 
@@ -116,7 +113,7 @@ Last updated: 2025-05-02
   
 ## How to create a unique key
 
-> By concatenating multiple columns using DAX (Data Analysis Expressions) in Power BI
+> A unique key can help model relationships, but is not a prerequisite for incremental refresh. Delimiter collisions, formatting, blanks, and cardinality require careful testing; prefer a reliable source key where available.
 
 - **Open Power BI Desktop**: In Power BI Desktop, go to the `Modeling` tab.
 - **Create a New Column**: Click on `New Column` to create a new calculated column.
@@ -142,12 +139,10 @@ Last updated: 2025-05-02
 | **Concatenate Columns**              | Create a new column in your dataset by concatenating the identified key columns. Ensure that the concatenation is consistent and correctly formatted to avoid discrepancies. |
 | **Ensure Consistency**               | Make sure that the values in the key columns are consistent and correctly formatted. Any discrepancies can cause errors during the refresh process. For example, ensure that date-time transformations are accurate and consistent. |
 | **Avoid High Cardinality**           | High cardinality can negatively impact performance. Where possible, use rounding on high-precision fields to decrease cardinality. For example, you could split highly unique datetime values into separate columns (e.g., month, year, date) or use rounding (e.g., 13.29889 -> 13.3). |
-| **Use Metadata Tags**                | Check if there are metadata tags that uniquely identify each row in the semantic model. These tags can be used by the VertiPaq engine to map records accurately. |
 | **Test and Validate**                | After creating the unique key, test and validate it to ensure that it correctly identifies each record and does not introduce any errors. This step is crucial for ensuring data integrity and avoiding duplication. |
 | **Use Natural Keys When Possible**   | If your data has a natural key (like `OrderID`), use it. Natural keys are often more meaningful and easier to manage. |
 | **Avoid Composite Keys**             | Try to avoid using composite keys (keys made up of multiple columns) as they can complicate the data model and slow down performance. |
 | **Consistency in Naming Conventions**| Use consistent naming conventions for keys across your data model to make it easier to understand and manage. |
-| **Indexing**                         | Properly index your unique keys to improve query performance. In Power BI, this is handled by the VertiPaq engine, which optimizes the data for fast querying. |
 
 ### Strategies to Avoid High Cardinality in Power BI
 

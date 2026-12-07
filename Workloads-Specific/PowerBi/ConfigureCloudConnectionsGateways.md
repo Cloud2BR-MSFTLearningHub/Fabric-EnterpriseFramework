@@ -45,13 +45,13 @@ Last updated: 2025-04-21
 Managing cloud connections in Power BI, below you can find differences between personal and shareable cloud connections:
 
 > [!NOTE]
-> `When you publish a .PBIX file` from Power BI Desktop that connects to a cloud data source, `Power BI automatically creates a personal cloud connection and binds it to your semantic model`. This means that the connection details and credentials you used in Power BI Desktop are carried over to the Power BI service, allowing the report to continue accessing the cloud data source without any additional configuration.
+> Publishing a PBIX can create a personal cloud connection for a supported cloud source. Credentials used in Desktop are not a guarantee of configured service credentials: check the connection, authentication, and refresh settings after publishing.
 
 > Personal Cloud Connections
 
 | **Aspect**                | **Details**                                                                                                                                                                                                                   |
 |---------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Automatic Creation**    | When you publish a .PBIX file from Power BI Desktop that connects to a cloud data source, a personal cloud connection is automatically created and bound to your semantic model. This means the connection details and credentials used in Power BI Desktop are carried over to the Power BI service, allowing the report to continue accessing the cloud data source without additional configuration. |
+| **Automatic Creation**    | Publishing a PBIX can create a personal cloud connection for a supported cloud source. Configure or verify its credentials in the service before refresh. |
 | **Limitations**           | Personal cloud connections are tied to the individual user who created them and cannot be shared with others. This can be limiting if multiple users need to access the same data source.                                                                            |
 
 > Shareable Cloud Connections
@@ -67,6 +67,8 @@ Managing cloud connections in Power BI, below you can find differences between p
 
 > [!IMPORTANT]
 > Security: If a data source contains `highly sensitive or confidential data`, set the privacy level to `Private`.
+
+> Privacy levels control how Power Query combines data sources; they are not access-control permissions. Protect data with appropriate identity, connection, and item permissions as well.
 
 | Privacy level | Details |
 | --- | --- |
@@ -227,7 +229,7 @@ Steps to Restrict Access for On-Premises Data Gateways:
 
 | **Section**                   | **Details**                                                                                                                                                                                                                                                                                                                                 |
 |-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Licensing Requirements:**| VNet data gateways require a Power BI Premium capacity license (A4 SKU or higher or any P SKU).                                                                                                                                               |
+| **Licensing Requirements:**| VNet data gateways require an eligible Power BI Premium capacity (A4 or higher, or P SKU) or Fabric capacity. See [current prerequisites](https://learn.microsoft.com/en-us/data-integration/vnet/create-data-gateways). |
 | **Managing VNet Data Gateways:** | - **Admin Management:** You can manage VNet data gateways through the Power Platform admin center or the Manage Gateways page in Power BI.<br/>- **Data Source Management:** Create and share data sources within the VNet data gateway as you would with standard data gateways. |
 | **Security and Connectivity:** | - **Private Endpoints:** Use private endpoints to connect securely to your data sources within Azure. This ensures that all traffic remains on the Azure backbone and is not exposed to the public internet.<br/>- **Conditional Access Policies:** VNet data gateways support conditional access policies, allowing you to enforce security measures based on user identity and location.<br/>- **Microsoft Entra ID SSO:** Enable single sign-on (SSO) for DirectQuery to ensure that queries execute under the user's Microsoft Entra ID identity. |
 | **Restrictions and Limitations:** | - **Cross-Tenant Scenarios:** VNet data gateways must be created in the same tenant as the Power BI tenant.<br/>- **Region Constraints:** The virtual network data gateway is physically located in the same region as your Azure virtual network. |

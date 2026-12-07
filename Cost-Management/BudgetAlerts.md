@@ -47,6 +47,8 @@ Last updated: 2025-05-02
 - `Define the scope` (e.g., subscription or resource group), set the budget amount, and configure the reset period (monthly, quarterly, or annually).
 - `Set up alerts` for actual and forecasted costs, and specify email recipients for notifications.
 
+> Budgets notify you; they do not stop resources or cap spending. Cost data and evaluations can be delayed. See the [budget tutorial](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) for timing and supported scopes.
+
    <img width="434" alt="image" src="https://github.com/user-attachments/assets/14fb5d90-36fd-498a-8e4d-e5d8bc4f8a9c">
 
 ## Setting Up Alerts

@@ -20,7 +20,7 @@ Last updated: 2025-04-21
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/a93b9b06-e887-45f2-a621-29ebab58f845"> <br/>
 
-    > Select the `large semantic model only if your model exceeds 10 GB`. If not, use the small model. The large setup is for models up to 10 GB.
+    > Select the semantic model storage format based on your capacity and model requirements. The large format supports models beyond the small-format limit; see [large semantic models](https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-large-models).
 
     <img width="550" alt="image" src="https://github.com/user-attachments/assets/0b540105-e554-4056-b06c-cd3babc873e9">
 
@@ -88,15 +88,15 @@ Last updated: 2025-04-21
 
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/05fac487-647a-48c2-b2b9-d9f1f0b172ea">
 
-- Let's say you want only `viewer` permissions:
+- For a viewer, grant the app and underlying data permissions required by the specific model, identity mode, and access path. Do not grant broad lakehouse access by default; test with the intended user. See [lakehouse sharing](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing).
 
-     1. Need to give access to the lakehouse/sql analytics endpoint:
+     1. If direct SQL access is needed, evaluate the least-privileged SQL endpoint permissions:
 
         <img width="436" alt="image" src="https://github.com/user-attachments/assets/814f831f-19b8-4939-a3e2-618385c4827b">
 
         > `Read All SQL Endpoint Data` permission allows users to access and read data from SQL endpoints within the Fabric environment. This permission is typically required for users who need to: <br/>
         > - Query Data: Execute SQL `queries against the data stored in the Fabric environment`. <br/>
-        > - Access Reports: `View and interact with reports and dashboards that rely on SQL data sources`. <br/>
+        > - Report access depends on the semantic model and identity configuration; broad SQL access is not universally required. <br/>
         > - Data Analysis: `Perform data analysis and generate insights` using SQL-based data.
 
         <img width="550" alt="image" src="https://github.com/user-attachments/assets/b87137f1-b464-43df-a04d-593a41b3131a">
@@ -105,8 +105,7 @@ Last updated: 2025-04-21
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/f5344f85-53f3-48dc-b0b1-6b3c5995bbd6">
 
-> - Granting `Read, ReadData` access to the `semantic model, sql analytics endpoint` <br/>
-> - Grating `App audience` will enable the assigned identity to view it.
+> Assign the app audience and the minimum model or data permissions required for the selected access path.
 
   <img width="550" alt="image" src="https://github.com/user-attachments/assets/353d88ad-a4a7-4aef-aff4-d584901c29d8">
 
