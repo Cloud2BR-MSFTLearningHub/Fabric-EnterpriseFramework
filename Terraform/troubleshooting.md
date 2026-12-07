@@ -75,17 +75,9 @@ At line:1 char:1
 
    <img width="479" alt="image" src="https://github.com/user-attachments/assets/a77f337f-d78d-4198-a838-bc802ef371f4" />
 
-2. Add the directory to your system's PATH:
-  
-      > By command line: <br/> `Assuming you have moved terraform.exe to C:\terraform, you can add this directory to the PATH using the following command`
+2. Add the directory to your PATH:
 
-      ```
-      setx PATH "%PATH%;C:\terraform"
-      ```
-
-      <img width="550" alt="image" src="https://github.com/user-attachments/assets/dd5fc584-e6b6-4922-a8cd-38a55afb99b1" />
-
-      > By GUI:
+      > Use the GUI to avoid overwriting or truncating an existing PATH:
       - Open the Start menu and search for `Environment Variables`.
       - Click on `Edit the system environment variables`
 

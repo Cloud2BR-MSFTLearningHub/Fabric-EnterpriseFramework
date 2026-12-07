@@ -14,6 +14,9 @@ Last updated: 2025-04-21
 > 2. **Event Stream Setup**: An `Event Stream` is configured in Activator to monitor the Lakehouse for file creation or data upload events. <br/>
 > 3. **Triggering the Second Pipeline**: Once the event is detected (e.g., a file is uploaded), the Event Stream triggers the second pipeline to continue the workflow.
 
+> [!IMPORTANT]
+> The screenshots show a historical interface and this workflow has not been validated in a current Fabric tenant. Event types, sources, action permissions and parameter support differ; consult the current documentation linked below. Design downstream processing to handle duplicate, delayed, or missed events and validate completion independently.
+
 <details>
 <summary><b>List of References </b> (Click to expand)</summary>
 
