@@ -1,5 +1,8 @@
 # Azure Data Factory (ADF) - Best Practices Overview
 
+> [!IMPORTANT]
+> This guide mixes Azure Data Factory and Fabric Data Factory examples. Their connections, identities, Git integration and activity behavior differ. Check the product-specific documentation and test in a nonproduction environment; the snippets below are illustrative.
+
 Costa Rica
 
 [![GitHub](https://badgen.net/badge/icon/github?icon=github&label)](https://github.com)
@@ -263,7 +266,7 @@ graph TD
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/3bd433c5-b953-44ed-a06e-25d25d6aee8f" />
 
-2. **Enable Logging**: In the activity settings, enable the `Enable logging` option to ensure the pipeline proceeds even if the activity fails.
+2. **Configure failure handling**: Logging records activity details; it does not by itself ensure a pipeline continues after failure. Configure and test the appropriate failure dependency and decide explicitly whether to fail or recover the pipeline.
 
    <img width="550" alt="image" src="https://github.com/user-attachments/assets/35184bf2-de54-40d8-8968-d160760bc0bd" />
 
@@ -327,9 +330,8 @@ graph TD
 
      <img width="550" alt="image" src="https://github.com/user-attachments/assets/9046a4cb-8337-4263-ab07-750a759f034d" />
 
-3. **Reference Secrets in Data Factory in Microsoft Fabric**:
-   - In Data Factory within Microsoft Fabric, create a linked service and configure it to use the secret from Key Vault.
-   - Example: Use `@Microsoft.KeyVault(SecretUri=https://<YourKeyVaultName>.vault.azure.net/secrets/DBConnectionString/)` in the linked service configuration.
+3. **Reference Secrets**:
+   - In Azure Data Factory, follow [Key Vault secret integration](https://learn.microsoft.com/en-us/azure/data-factory/store-credentials-in-key-vault). Fabric connections and pipeline activities have different configuration and identity support; consult the applicable Fabric documentation for the specific connector.
   
        <img width="550" alt="image" src="https://github.com/user-attachments/assets/92787052-7512-4e1a-b5d9-50d05ec8219c" />
 
@@ -370,6 +372,8 @@ graph TD
    - Example: Use Logic Apps to send email notifications when secrets are updated.
 
 ## Source Control
+
+> Azure Data Factory's collaboration and `adf_publish` branches are not the same as Fabric workspace Git integration. For Fabric, follow [Fabric Git integration](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration); the branch workflow below describes Azure Data Factory.
 
 > Benefits of Git Integration: <br/>
 >

@@ -180,6 +180,9 @@ VALUES
 
 ### Step 3: Transform Data in the Silver Layer
 
+> [!WARNING]
+> The following illustrative notebook snippets use `overwrite`, which replaces destination data. Test only with disposable tables. Replace the storage placeholders with the actual OneLake ABFS paths from each lakehouse's properties, verify permissions and schemas, and validate the notebook before running.
+
 1. **Create Notebooks or Dataflows**: Use Fabric's notebooks or dataflows to read data from the Bronze layer.
    - In the Fabric workspace, create a new notebook.
 
@@ -233,6 +236,8 @@ VALUES
         > **PySpark Code to Move Data from Silver to Gold**:
 
         ```python
+        from pyspark.sql.functions import sum, avg
+
         # Read data from the Silver layer
         silver_df = spark.read.format("delta").load("abfss://<your-container-name>@<your-storage-account-name>.dfs.core.windows.net/<your-silver-lakehouse>.Lakehouse/Tables/<table name>")
         
