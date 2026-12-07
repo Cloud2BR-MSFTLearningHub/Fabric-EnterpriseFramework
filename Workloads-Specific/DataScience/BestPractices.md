@@ -23,7 +23,7 @@ Last updated: 2025-05-03
 - [ML Model Management](#ml-model-management)
 - [Experiment Tracking & Management](#experiment-tracking--management)
 - [Reproducible Environments](#reproducible-environments)
-- [Data Agent Preview Usage](#data-agent-preview-usage)
+- [Data Agent Usage](#data-agent-usage)
 
 </details>
 
@@ -47,9 +47,9 @@ Last updated: 2025-05-03
 
 <https://github.com/user-attachments/assets/fcce754d-afd3-4267-aa0f-bba87c0a3089>
 
-## Data Agent (Preview) Usage 
+## Data Agent Usage
 
-> Integrate the Data Agent into your pipeline to automatically validate incoming datasets for completeness and consistency. For instance, set up rules that flag missing data or out-of-range values and trigger notifications when anomalies are detected. Track and document these incidents to help refine the agent’s calibration, ensuring that data passing to your experiments meets quality standards.  
+> Fabric data agents support conversational questions over configured data sources. Use explicit data-quality checks in pipelines or other suitable tools for repeatable validation and alerts; don't rely on generative answers as a substitute for deterministic checks. Test generated queries and responses against trusted results. See [Fabric data agent concepts](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent) for prerequisites and supported scenarios.
 
 Click to read [Demonstration: Data Agents in Microsoft Fabric](./Data_Agents.md).
 

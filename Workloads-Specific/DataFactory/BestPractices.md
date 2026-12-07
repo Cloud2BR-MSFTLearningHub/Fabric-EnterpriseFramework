@@ -137,7 +137,7 @@ graph TD
 |-------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
 | **Use Parameters**            | Define parameters to make your pipelines more flexible and easier to manage.    | - Use parameters for source and destination paths, file names, and other configurable settings. <br/> - Define a parameter for the date range to dynamically filter data in a query. <br/> - Create a parameter for the environment (e.g., `Dev`, `Test`, `Prod`) to switch between different configurations. |
 | **Dynamic Content**           | Utilize dynamic content expressions to reference parameters within activities.  | - `@pipeline().parameters.SourcePath` to dynamically set the source path in a Copy Data activity. <br/> - Use `@concat('https://', pipeline().parameters.StorageAccountName, '.blob.core.windows.net/')` to dynamically construct a URL. <br/> - Apply `@formatDateTime(pipeline().parameters.ExecutionDate, 'yyyy-MM-dd')` to format dates dynamically. |
-| **Global Parameters**         | Use global parameters for values that are used across multiple pipelines.       | - Define a global parameter for a storage account name used in various pipelines. <br/> - Create a global parameter for a common API key used across multiple pipelines. <br/> - Use a global parameter for a base URL that is referenced in multiple activities. |
+| **Global Parameters**         | Use global parameters for non-secret values that are used across multiple pipelines. | - Define a storage account name or base URL used by multiple activities. Keep API keys in a secret store rather than pipeline parameters. |
 | **Parameterize Datasets**     | Parameterize datasets to handle different data sources or destinations.         | - Create a dataset with a parameterized file path to handle different file names dynamically. <br/> - Use parameters in datasets to switch between different databases or tables. <br/> - Define parameters for connection strings to dynamically connect to different data sources. |
 
 ## Incremental Loading
@@ -154,6 +154,8 @@ graph TD
 ### Use Timestamps
 
 > Implement incremental loading using timestamps to load only new or changed data.
+
+> This is a conceptual example, not a complete production algorithm. Capture a stable upper watermark before reading, handle ties at the boundary, late-arriving records and deletes, and advance the watermark only after a successful durable load. Make retries idempotent and use supported query parameterization.
 
 1. **Add a Last Modified Column**:
    - Ensure your source table has a column to store the last modified timestamp.
@@ -173,12 +175,14 @@ graph TD
 
 > Utilize CDC to capture and load only the changes made to the source data.
 
+> SQL Server CDC must be enabled and configured with appropriate permissions and retention. Use the supported CDC functions with an LSN range, handle all required operation types and ordering, and checkpoint only after a successful load. The snippets below are illustrative and are not a complete CDC implementation.
+
 1. **Enable CDC on Source Table**:
    - Enable CDC on your SQL Server table.
    - Example: `EXEC sys.sp_cdc_enable_table @source_schema = 'dbo', @source_name = 'SourceTable', @role_name = NULL`.
 2. **Set Up the Pipeline**:
    - Use a Lookup activity to get the changes from the CDC table.
-   - Example query: `SELECT * FROM cdc.dbo_SourceTable_CT WHERE __$operation IN (1, 2, 3)`.
+   - Retrieve changes with the appropriate [CDC query functions](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/work-with-change-data-sql-server) and LSN bounds, including update after-images where needed.
 3. **Process Changes**:
    - Use a ForEach activity to process each change.
    - Inside the ForEach activity, use Copy Data activities to apply the changes to the destination.
@@ -186,6 +190,8 @@ graph TD
 ### Delta Loads
 
 > Perform delta loads to update only the changed data instead of full loads.
+
+> Resetting a source change flag can race with concurrent updates or other consumers. Prefer a source-supported change tracking mechanism with durable checkpoints and idempotent processing.
 
 1. **Track Changes**:
    - Implement a mechanism to track changes, such as a version number or a change flag.
