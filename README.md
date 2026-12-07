@@ -110,7 +110,7 @@ From [Microsoft Documentation](https://learn.microsoft.com/pt-br/fabric/fundamen
 <details>
 <summary>3. Flexibility and IaC tools Options</summary>
 
-> Microsoft provides several IaC tools, including Terraform, Bicep, and ARM templates. Each tool offers different features and benefits, allowing you to choose the one that best fits your needs.
+> IaC options include Terraform, Bicep, and ARM templates. Terraform is provided by HashiCorp; Bicep and ARM templates are Microsoft technologies.
 
 - **Terraform**: A popular IaC tool that uses a high-level configuration language to define and provision infrastructure. It `supports multiple cloud providers, making it a versatile choice.`
 - **Bicep**: A domain-specific language that uses declarative syntax to deploy Azure resources. It offers a `concise and easy-to-read alternative to JSON-based ARM templates.`
@@ -183,7 +183,7 @@ From [Microsoft Documentation](https://learn.microsoft.com/pt-br/fabric/fundamen
 ## Data Lineage and Cataloging
 
 - **Data Lineage**: Track data lineage to understand the flow and transformations of data within the platform.
-- **Data Catalog**: Use Microsoft Purview to create a comprehensive data catalog for easy discovery and management of data assets.
+- **Data Catalog**: Use the [OneLake catalog](https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview) and review the governance transition notice above.
 
 ## Data Governance
 
@@ -192,7 +192,7 @@ From [Microsoft Documentation](https://learn.microsoft.com/pt-br/fabric/fundamen
 
 ## Microsoft Purview for Fabric
 
-> **Microsoft Purview** is a unified data governance solution that helps `organizations manage and govern` their on-premises, multi-cloud, and software-as-a-service (SaaS) data. When integrated with **Microsoft Fabric**, Purview enhances `data discovery, classification, lineage, and access control` across the entire data estate. In the context of **Microsoft Fabric**, which is an end-to-end analytics platform that unifies data engineering, data science, real-time analytics, and business intelligence, Purview plays a crucial role in:
+> Microsoft Purview provides data security and compliance capabilities that integrate with Fabric. Governance experiences are transitioning to Fabric as described above; coverage and enforcement vary by item, policy, and configuration. See [Microsoft Purview and Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric).
 
 - **Data Cataloging**: Automatically scanning and cataloging data assets across Fabric workspaces.
 - **Data Lineage**: Tracking how data flows and transforms across pipelines, notebooks, and reports.
@@ -223,7 +223,7 @@ Click to read more about [Microsoft Purview for Fabric - Overview](./Workloads-S
 | **Network Security Groups (NSGs)** | NSGs are used to control inbound and outbound traffic to network resources. By defining security rules, NSGs help protect your data platform from unauthorized access and potential threats. |
 | **Private Endpoints**       | Use private endpoints to securely connect to Azure services without exposing them to the public internet. Private endpoints ensure that traffic between your data platform and Azure services remains within the Azure backbone network, enhancing security and reducing latency. |
 | **Firewall Rules**          | Configure firewall rules to restrict access to your data platform. Firewalls provide an additional layer of security by blocking unauthorized traffic and allowing only trusted connections. |
-| **VPN and ExpressRoute**    | For secure and reliable connectivity between on-premises environments and Azure, consider using VPN or ExpressRoute. These options provide encrypted connections and dedicated bandwidth, ensuring secure and high-performance communication. |
+| **VPN and ExpressRoute**    | Evaluate on-premises connectivity options against the supported Fabric architecture. ExpressRoute is a private connection, but does not encrypt traffic by default; add encryption when required. |
 | **DNS Configuration**       | Proper DNS configuration ensures that resources within your data platform can be easily located and accessed. Use Azure DNS to manage domain names and resolve network addresses efficiently. |
 | **Load Balancing**          | Implement load balancing to distribute network traffic across multiple resources. Load balancers enhance performance and reliability by ensuring that no single resource is overwhelmed with traffic. |
 | **Monitoring and Alerts**   | Set up monitoring and alerting mechanisms to track network performance and detect potential issues. Use Azure Monitor and Network Watcher to gain insights into network health and troubleshoot problems. |
