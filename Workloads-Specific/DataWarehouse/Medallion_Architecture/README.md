@@ -45,7 +45,7 @@ Last updated: 2025-07-17
 | **Gold Layer** | This layer contains curated and aggregated data that is ready for consumption by business intelligence and reporting tools. The data in the Gold layer is highly structured and optimized for performance. |
 
 > [!NOTE]
-> This demo will be created step by step. Please note that Microsoft Fabric already assists by setting up the medallion flow for you.
+> This demo builds the medallion flow step by step. Fabric provides tools for each layer, but you must configure and validate the ingestion, transformations, permissions, and orchestration.
 
 > [!IMPORTANT]
 > If you are not able to see the `auto-create report` option neither `copilot` be aware you need to enable AI features in your tenant, click [here to see how](https://github.com/brown9804/MicrosoftCloudEssentialsHub/blob/main/0_Azure/2_AzureAnalytics/0_Fabric/demos/6_PBiCopilot.md#tenant-configuration) 
@@ -148,12 +148,10 @@ VALUES
 <https://github.com/user-attachments/assets/357184bf-cc49-4311-84d4-6369514b3366>
 
 > [!IMPORTANT]
-> Besides using Data pipelines to bring your SQL information, you can also leverage Microsoft Fabric's mirrored SQL capability. This feature allows you to create a mirrored copy of your SQL database, improving data availability, reliability, and disaster recovery. By maintaining a synchronized copy of your database in a different location, it ensures that your data is always accessible, even in the event of a failure or outage.
+> Besides using data pipelines, you can use [Fabric mirroring](https://learn.microsoft.com/en-us/fabric/mirroring/overview) for supported SQL sources to replicate data into OneLake for analytics. Replication can lag and is not an operational database backup, high-availability, or disaster-recovery solution. Configure and test source-specific recovery separately.
 
 > [!NOTE]
-> `The mirroring process can involve both inbound and outbound connections`. Inbound connections refer to data coming into Azure from external sources, such as an on-premises SQL database being mirrored in Azure. Outbound connections, on the other hand, refer to data going out from Azure to external destinations, like mirroring an Azure SQL database to Microsoft Fabric. This setup allows for seamless data flow and integration across different platforms, ensuring data consistency and availability. <br/> <br/>
-> `For example, both Azure SQL Database and Microsoft Fabric are Microsoft products. However, the concept of outbound connections still applies because the data is moving from one service (Azure SQL Database) to another service (Microsoft Fabric), even though they are both within the Microsoft ecosystem. This movement of data is considered outbound because it is leaving the Azure SQL Database environment and entering the Microsoft Fabric environment`. <br/> <br/>
-> Under the Zero Trust Architecture, both inbound and outbound connections are treated with the same level of scrutiny and security protocols. This means that whether the connection is inbound or outbound, it is subject to strict verification processes to ensure it is safe and authorized. Key principles of Zero Trust include verification of every access request, least privilege access, continuous monitoring, and micro-segmentation. By applying these principles, Azure ensures that both inbound and outbound connections are secure, reducing the risk of unauthorized access and data breaches.
+> Connection direction and network requirements depend on the source, gateway, and deployment. Review the source-specific mirroring documentation, apply least privilege and network controls, and monitor the connection rather than assuming a particular inbound or outbound path.
 
 <https://github.com/user-attachments/assets/2a64762a-f120-4448-b0fb-7a49f4d1bedb>
 
