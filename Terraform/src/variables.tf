@@ -8,7 +8,7 @@ variable "resource_group_name" {
 variable "location" {
   description = "The location of the resources"
   type        = string
-  default     = "East US"  # Default location
+  default     = "East US" # Default location
 }
 
 # Variable for the SQL Server name
@@ -27,7 +27,7 @@ variable "admin_username" {
 variable "admin_password" {
   description = "The administrator password for the SQL Server"
   type        = string
-  sensitive   = true  # Mark this variable as sensitive
+  sensitive   = true # Mark this variable as sensitive
 }
 
 # Variable for the SQL Database name

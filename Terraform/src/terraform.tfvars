@@ -13,8 +13,8 @@ location = "Central US"
 
 # SQL Server configuration
 sql_server_name = "usernamesqlserver" # replace username with your name 
-admin_username  = "adminuser" # replace with your desired user name 
-admin_password  = "P@ssw0rd1234"  # Make sure to use a strong password
+admin_username  = "adminuser"         # replace with your desired user name 
+admin_password  = "P@ssw0rd1234"      # Make sure to use a strong password
 
 # SQL Database name
 sql_database_name = "workshopdbusername" # replace username with your name 
@@ -27,6 +27,6 @@ container_name       = "tfstate"
 admin_principal_id = ""
 
 # Microsoft Fabric Capacity configuration
-solution_name = "capacitynamews" # choose your capacity name
+solution_name              = "capacitynamews" # choose your capacity name
 fabric_capacity_admin_upns = ["user-email-here", "another-user-email-here"]
-fabric_capacity_sku = "F64" # Choose your SKU like F64
+fabric_capacity_sku        = "F64" # Choose your SKU like F64
